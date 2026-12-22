@@ -1,0 +1,35 @@
+Installing SCO Expert Zstandard 1.6.0
+=====================================
+
+Existing installations
+----------------------
+Check /usr/local/bin/zstd and /usr/local/share/man/man1/zstd.1 first.
+Preserve any local files and symbolic links. Remove a conflicting package
+through custom or move a manual installation aside before proceeding.
+Keep the originals for rollback.
+
+Installation
+------------
+Verify SHA256SUMS on a trusted machine. In an empty directory on SCO
+unpack the verified archive. Use the actual filename for a candidate.
+
+    gunzip -c zstd-1.6.0-vols.tar.gz | tar xf -
+
+As root run
+
+    /etc/custom -i -z `pwd`/zstd-1.6.0-vols -p Scoexpert:ZSTD
+    /etc/custom -v strict -p Scoexpert:ZSTD
+
+Confirm zero discrepancies. A completion message or exit status alone
+can be misleading if the control script refused installation. Check
+/var/adm/zstd-ccs.log for refusals and verify the exported paths.
+As an ordinary user run /usr/local/bin/zstd -V and the README example.
+
+Removal and rollback
+--------------------
+As root run
+
+    /etc/custom -p Scoexpert:ZSTD -r
+
+Verify the component and its two exports are gone before restoring any
+previous installation. Keep compressed files and a compatible decoder.
