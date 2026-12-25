@@ -2,6 +2,8 @@
 
 Compress a file on OpenServer and decompress it on Linux, or bring a Linux-created Zstandard file back to SCO. This SCO Expert package includes the single-threaded zstd 1.6.0 command and manual page. The command uses the system libc and needs no additional compression library.
 
+**[Download Zstandard 1.6.0](https://github.com/scoexpert/zstd-for-SCO-OpenServer-5/releases/tag/v1.6.0)** · [More SCO OpenServer 5 binaries](https://scoexpert.com/guides/sco-openserver-5-binaries/)
+
 ## Installation
 
 Download `zstd-1.6.0-vols.tar.gz` and `SHA256SUMS` from [the release](https://github.com/scoexpert/zstd-for-SCO-OpenServer-5/releases/tag/v1.6.0). Verify with `sha256sum -c SHA256SUMS` on a trusted machine. Use the VOLs archive for installation. Check [existing installations](INSTALL) first.
